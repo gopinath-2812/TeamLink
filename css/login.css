@@ -1,12 +1,17 @@
 :root {
-  --txt: #fff;
-  --mu: #c3caff;
-  --cbg: linear-gradient(160deg, rgba(40, 60, 170, 0.5), rgba(14, 18, 80, 0.7));
-  --cbd: rgba(255, 255, 255, 0.22);
-  --fld: rgba(255, 255, 255, 0.08);
-  --fbd: rgba(255, 255, 255, 0.18);
+  --txt: #ffffff;
+  --mu: #b7c0ef;
+  --cbg: linear-gradient(
+    155deg,
+    rgba(48, 72, 185, 0.42) 0%,
+    rgba(24, 36, 120, 0.62) 45%,
+    rgba(16, 22, 88, 0.78) 100%
+  );
+  --cbd: rgba(210, 225, 255, 0.28);
+  --fld: rgba(10, 16, 55, 0.45);
+  --fbd: rgba(190, 205, 255, 0.22);
   --lnk: #7db4ff;
-  --sh: 0 40px 80px rgba(0, 0, 20, 0.55);
+  --sh: 0 36px 70px rgba(0, 0, 24, 0.55);
   --pad-x: clamp(1.5rem, 5vw, 4.5rem);
   --err: #ff8f9f;
 }
@@ -115,76 +120,116 @@ body.light {
   line-height: 1.45;
 }
 
+/* Login card — match Night City mock */
 .card {
   position: absolute;
   right: var(--pad-x);
   top: 50%;
   transform: translateY(-50%);
-  width: min(560px, 42vw);
-  min-width: 480px;
-  max-width: 560px;
-  padding: clamp(28px, 3.2vh, 36px) clamp(28px, 2.5vw, 40px) clamp(22px, 2.4vh, 28px);
-  border-radius: 32px;
+  width: min(430px, 92vw);
+  padding: 34px 32px 26px;
+  border-radius: 30px;
   background: var(--cbg);
   border: 1px solid var(--cbd);
-  box-shadow: var(--sh), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(16px);
+  box-shadow:
+    var(--sh),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.6vh, 16px);
+  gap: 14px;
   z-index: 2;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.03) 55%,
+    transparent
+  );
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .card h2 {
   margin: 0;
   text-align: center;
-  font-size: clamp(28px, 2.4vw, 34px);
-  letter-spacing: -0.02em;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #fff;
 }
 
 .card .sub {
   text-align: center;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--mu);
-  margin-top: -6px;
+  margin-top: -8px;
+  font-weight: 400;
 }
 
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--fbd);
+  border-bottom: 1px solid rgba(190, 205, 255, 0.22);
+  margin-top: 2px;
 }
 
 .tabs button {
   flex: 1;
-  height: 44px;
+  height: 42px;
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
-  color: var(--mu);
+  margin-bottom: -1px;
+  color: rgba(183, 192, 239, 0.75);
   font: inherit;
+  font-size: 15px;
   cursor: pointer;
 }
 
 .tabs .on {
-  color: var(--lnk);
+  color: #7db4ff;
   border-color: #2f7bff;
   font-weight: 600;
+}
+
+#auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .f {
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 54px;
+  height: 52px;
   padding: 0 16px;
   border-radius: 14px;
   background: var(--fld);
   border: 1px solid var(--fbd);
-  color: var(--mu);
+  color: rgba(183, 192, 239, 0.9);
 }
 
 .f.hidden {
   display: none;
+}
+
+.f svg {
+  flex: 0 0 auto;
+  opacity: 0.9;
 }
 
 .f input {
@@ -198,21 +243,27 @@ body.light {
   font-size: 15px;
 }
 
+.f input::placeholder {
+  color: rgba(170, 180, 220, 0.72);
+}
+
 .f button {
   background: none;
   border: 0;
-  color: var(--mu);
+  color: rgba(220, 226, 255, 0.92);
   font: inherit;
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   min-height: 44px;
+  padding: 0 2px;
 }
 
 .row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--mu);
 }
 
@@ -224,6 +275,15 @@ body.light {
   display: flex;
   gap: 8px;
   align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2f7bff;
+  cursor: pointer;
 }
 
 .row a,
@@ -234,29 +294,37 @@ body.light {
 }
 
 .go {
+  width: 100%;
   height: 54px;
   border: 0;
   border-radius: 14px;
-  background: linear-gradient(90deg, #1f6dff, #7a3cff);
+  background: linear-gradient(90deg, #1f6dff 0%, #5a4dff 55%, #7a3cff 100%);
   color: #fff;
   font: inherit;
   font-weight: 700;
   font-size: 17px;
   cursor: pointer;
-  box-shadow: 0 12px 24px rgba(60, 80, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform 0.15s;
+  box-shadow:
+    0 14px 28px rgba(50, 70, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .go:hover {
   transform: translateY(-2px);
+  filter: brightness(1.05);
 }
 
 .msg {
-  min-height: 1.2em;
-  margin: -4px 0 0;
+  min-height: 0;
+  margin: 0;
   font-size: 13px;
   text-align: center;
   color: var(--err);
+}
+
+.msg:empty {
+  display: none;
 }
 
 .msg.ok {
@@ -270,7 +338,7 @@ body.light .msg.ok {
 .or,
 .ft {
   text-align: center;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--mu);
 }
 
@@ -283,13 +351,19 @@ body.light .msg.ok {
   flex: 1;
   height: 48px;
   border-radius: 12px;
-  background: var(--fld);
-  border: 1px solid var(--fbd);
-  color: var(--txt);
+  background: rgba(10, 16, 55, 0.38);
+  border: 1px solid rgba(190, 205, 255, 0.22);
+  color: #fff;
   font: inherit;
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.soc button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(190, 205, 255, 0.4);
 }
 
 .nav {
@@ -299,11 +373,6 @@ body.light .msg.ok {
 @media (max-width: 1100px) {
   .hero {
     max-width: min(460px, 36vw);
-  }
-
-  .card {
-    min-width: 0;
-    width: min(520px, 46vw);
   }
 }
 
@@ -335,8 +404,7 @@ body.light .msg.ok {
     right: auto;
     top: auto;
     transform: none;
-    width: min(560px, 92vw);
-    min-width: 0;
+    width: min(430px, 92vw);
     margin: 58vh auto 2.5rem;
   }
 }

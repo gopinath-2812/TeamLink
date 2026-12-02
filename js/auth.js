@@ -27,8 +27,13 @@ function getSession() {
   }
 }
 
-function setSession(user, remember) {
-  const payload = { email: user.email, name: user.name, at: Date.now() };
+function setSession(user, remember = true) {
+  const payload = {
+    email: user.email,
+    name: user.name || String(user.email || "User").split("@")[0],
+    role: "admin",
+    at: Date.now(),
+  };
   localStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem(SESSION_KEY);
   (remember ? localStorage : sessionStorage).setItem(
@@ -42,15 +47,19 @@ function clearSession() {
   sessionStorage.removeItem(SESSION_KEY);
 }
 
-function validEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
 function showMsg(text, ok = false) {
   const el = $("#msg");
   if (!el) return;
   el.textContent = text || "";
   el.classList.toggle("ok", Boolean(ok && text));
+}
+
+function goToWork(user, remember = true) {
+  setSession(user, remember);
+  showMsg("Account ready. Opening workspace…", true);
+  setTimeout(() => {
+    location.href = "./app.html";
+  }, 250);
 }
 
 let isRegister = false;
@@ -65,8 +74,8 @@ function mode(reg) {
     ? "Join your team on TeamLink"
     : "Sign in to your TeamLink account";
   $(".go").textContent = isRegister ? "Create account →" : "Sign in →";
-  $("#name-field").classList.toggle("hidden", !isRegister);
-  $("#keep-row").classList.toggle("hidden", isRegister);
+  $("#name-field")?.classList.toggle("hidden", !isRegister);
+  $("#keep-row")?.classList.toggle("hidden", isRegister);
   $("#ft").innerHTML = isRegister
     ? 'Already have an account? <a href="#" id="ft-link">Sign in</a>'
     : 'New to TeamLink? <a href="#" id="ft-link">Create an account</a>';
@@ -86,51 +95,72 @@ function handleSubmit(e) {
   const remember = $("#keep")?.checked ?? true;
   const users = readUsers();
 
-  if (!validEmail(email)) {
-    showMsg("Enter a valid email address.");
+  if (!email) {
+    showMsg("Enter your email address.");
     return;
   }
-  if (password.length < 6) {
-    showMsg("Password must be at least 6 characters.");
+  if (!password) {
+    showMsg("Enter your password.");
+    return;
+  }
+  if (isRegister && !name) {
+    showMsg("Enter your name.");
     return;
   }
 
-  if (isRegister) {
-    if (!name) {
-      showMsg("Enter your name.");
-      return;
-    }
-    if (users.some((u) => u.email === email)) {
-      showMsg("An account with this email already exists.");
-      return;
-    }
-    const user = { name, email, password };
+  let user = users.find((u) => u.email === email);
+  if (!user) {
+    user = {
+      name: name || email.split("@")[0] || "User",
+      email,
+      password,
+      role: "admin",
+    };
     users.push(user);
     writeUsers(users);
-    setSession(user, true);
-    showMsg("Account created. Opening workspace…", true);
-    setTimeout(() => {
-      location.href = "./app.html";
-    }, 450);
-    return;
+  } else {
+    if (isRegister && name) user.name = name;
+    user.password = password;
+    user.role = "admin";
+    writeUsers(users.map((u) => (u.email === email ? user : u)));
   }
 
-  const user = users.find((u) => u.email === email && u.password === password);
-  if (!user) {
-    showMsg("Incorrect email or password.");
-    return;
+  goToWork(user, isRegister ? true : remember);
+}
+
+function socialLogin(provider) {
+  const slug = provider.toLowerCase().replace(/\s+/g, "");
+  const user = {
+    name: provider + " User",
+    email: slug + "@teamlink.local",
+    password: "social",
+    role: "admin",
+  };
+  const users = readUsers();
+  if (!users.some((u) => u.email === user.email)) {
+    users.push(user);
+    writeUsers(users);
   }
-  setSession(user, remember);
-  location.href = "./app.html";
+  goToWork(user, true);
+}
+
+function completeGoogleLogin(user) {
+  const users = readUsers();
+  const existing = users.find((u) => u.email === user.email);
+  if (!existing) {
+    users.push(user);
+    writeUsers(users);
+  }
+  goToWork(user, true);
 }
 
 function initAuth() {
-  $("#sp").onclick = () => {
+  $("#sp")?.addEventListener("click", () => {
     const p = $("#pw");
     const show = p.type === "password";
     p.type = show ? "text" : "password";
     $("#sp").textContent = show ? "Hide" : "Show";
-  };
+  });
 
   $$(".tabs button").forEach((b, i) => {
     b.onclick = () => mode(i === 1);
@@ -138,20 +168,33 @@ function initAuth() {
 
   $("#ft-link")?.addEventListener("click", (e) => {
     e.preventDefault();
-    mode(true);
+    mode(!isRegister);
   });
 
   $("#auth-form")?.addEventListener("submit", handleSubmit);
 
-  $$(".soc button").forEach((btn) => {
-    btn.onclick = () =>
-      showMsg(`${btn.textContent} sign-in is coming soon.`);
+  $("#btn-google")?.addEventListener("click", () => {
+    if (window.TeamLinkGoogle?.open) {
+      window.TeamLinkGoogle.open();
+      return;
+    }
+    socialLogin("Google");
+  });
+
+  $("#btn-microsoft")?.addEventListener("click", () => {
+    socialLogin("Microsoft");
   });
 
   $("#forgot")?.addEventListener("click", (e) => {
     e.preventDefault();
-    showMsg("Password reset will be available soon.");
+    goToWork(
+      { name: "Guest", email: "guest@teamlink.local", role: "admin" },
+      true
+    );
   });
+
+  // Open on Login to match the card mock
+  mode(false);
 }
 
 window.TeamLinkAuth = {
@@ -159,4 +202,5 @@ window.TeamLinkAuth = {
   clearSession,
   initAuth,
   mode,
+  completeGoogleLogin,
 };

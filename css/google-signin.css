@@ -1,0 +1,275 @@
+:root {
+  --bg: #131314;
+  --card: #1e1f20;
+  --line: #3c4043;
+  --txt: #e3e3e3;
+  --mu: #9aa0a6;
+  --link: #8ab4f8;
+  --hover: #2b2c2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: "Google Sans", "Roboto", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+}
+
+.sheet {
+  width: min(920px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.head svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.head span {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 420px;
+}
+
+.left {
+  padding: 40px 36px 36px;
+}
+
+.brand {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #8fc2ff, #4a3cff);
+  margin-bottom: 28px;
+}
+
+.brand svg {
+  width: 30px;
+  height: 26px;
+}
+
+.left h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.left p {
+  margin: 14px 0 0;
+  font-size: 16px;
+  color: var(--mu);
+}
+
+.left p a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.left p a:hover {
+  text-decoration: underline;
+}
+
+.right {
+  padding: 28px 12px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.accounts {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.account:hover {
+  background: var(--hover);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  object-fit: cover;
+  background: #5f6368;
+}
+
+.avatar.ghost {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #9aa0a6;
+  background: transparent;
+  color: #e8eaed;
+}
+
+.meta {
+  min-width: 0;
+}
+
+.meta strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e8eaed;
+}
+
+.meta span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--mu);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legal {
+  margin-top: auto;
+  padding: 22px 20px 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--mu);
+}
+
+.legal a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.legal a:hover {
+  text-decoration: underline;
+}
+
+.other-form {
+  display: none;
+  padding: 8px 20px 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.other-form.open {
+  display: flex;
+}
+
+.other-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--mu);
+}
+
+.other-form input {
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #131314;
+  color: var(--txt);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.other-form input:focus {
+  border-color: var(--link);
+}
+
+.other-form .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--link);
+}
+
+.btn-primary {
+  background: var(--link);
+  color: #062e6f;
+}
+
+@media (max-width: 820px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+
+  .left {
+    padding-bottom: 8px;
+  }
+
+  .left h1 {
+    font-size: 30px;
+  }
+
+  .right {
+    min-height: 320px;
+  }
+}

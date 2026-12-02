@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "TeamLink — Night City Login",
   "scripts": {
-    "start": "npx --yes serve . -l 1234",
-    "dev": "npx --yes serve . -l 1234"
+    "start": "node scripts/start.cjs",
+    "dev": "node scripts/start.cjs"
   }
 }
