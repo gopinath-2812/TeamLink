@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TeamLink — Workspace</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="./app.html">
+        <svg width="42" height="36" viewBox="0 0 58 50" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8fc2ff" />
+              <stop offset="1" stop-color="#4a3cff" />
+            </linearGradient>
+          </defs>
+          <g fill="url(#lg)">
+            <circle cx="29" cy="12" r="9" />
+            <path d="M14 46c0-14 7-20 15-20s15 6 15 20z" />
+            <circle cx="10" cy="20" r="6" opacity=".8" />
+            <circle cx="48" cy="20" r="6" opacity=".8" />
+          </g>
+        </svg>
+        <div>
+          <b>teamlink</b>
+          <small>Your workspace</small>
+        </div>
+      </a>
+      <div class="actions">
+        <span class="user" id="user-label">Signed in</span>
+        <button class="btn" type="button" id="signout">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <h1 id="hello">Welcome back</h1>
+        <p>Communicate. Plan. Achieve — your Night City workspace is ready.</p>
+      </section>
+
+      <section class="grid" aria-label="Workspace modules">
+        <article class="tile">
+          <h2>Chat</h2>
+          <p>Keep team conversations moving in one shared space.</p>
+        </article>
+        <article class="tile">
+          <h2>Calendar</h2>
+          <p>Plan standups, reviews, and deadlines together.</p>
+        </article>
+        <article class="tile">
+          <h2>Files</h2>
+          <p>Drop project docs where everyone can find them.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="./js/auth.js"></script>
+    <script>
+      const session = TeamLinkAuth.getSession();
+      if (!session) {
+        location.href = "./index.html";
+      } else {
+        const first = (session.name || session.email || "there").split(" ")[0];
+        document.getElementById("hello").textContent = `Welcome back, ${first}`;
+        document.getElementById("user-label").textContent = session.email;
+      }
+      document.getElementById("signout").onclick = () => {
+        TeamLinkAuth.clearSession();
+        location.href = "./index.html";
+      };
+    </script>
+  </body>
+</html>
